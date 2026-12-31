@@ -4561,6 +4561,13 @@ img, video, canvas, svg { max-width: 100%; }
   /* Tab tidak aktif: putih dengan garis jelas */
   .analytics-tab:not(.active),.am-tab:not(.active){background:#FFFFFF !important;color:#1F2A24 !important;box-shadow:inset 0 0 0 1.5px #8FA396 !important;}
 
+  /* Perbandingan kuartalan: dua kotak sama lebar, tidak saling tumpang */
+  #pmQuarterlyComparison>div>div:last-child>div{min-width:0;flex:1 1 0 !important;}
+  @media (min-width:769px) and (max-width:1100px){
+    #pmQuarterlyComparison{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;overflow:visible !important;}
+    #pmQuarterlyComparison>div{min-width:0 !important;width:auto !important;}
+  }
+
   /* Menu atas tidak pernah bertumpuk */
   .nav-links a,.nav-cta a,.logo-brand-name{white-space:nowrap;}
   @media (min-width:1151px) and (max-width:1320px){
@@ -4627,8 +4634,9 @@ img, video, canvas, svg { max-width: 100%; }
     #pmPanel12m .pm-history-table td:nth-child(6)::before{content:"Perubahan Internasional";}
     #pmPanel5y .pm-history-table td:nth-child(7)::before{content:"Harga Lokal Sulawesi Tenggara";}
     #pmPanel12m .pm-history-table td:nth-child(7)::before{content:"Harga Lokal Sulawesi Tenggara";}
-    #pmQuarterlyComparison{grid-template-columns:repeat(2,minmax(0,1fr)) !important;display:grid !important;overflow:visible !important;}
-    #pmQuarterlyComparison>div{min-width:0 !important;flex:auto !important;}
+    #pmQuarterlyComparison{grid-template-columns:minmax(0,1fr) !important;display:grid !important;overflow:visible !important;gap:10px !important;}
+    #pmQuarterlyComparison>div{min-width:0 !important;width:auto !important;flex:auto !important;padding:14px !important;}
+    #pmQuarterlyComparison>div>div:last-child{margin-bottom:0 !important;}
     .page [style*="grid-template-columns"]>*{min-width:0;}
     .aia-clear-btn{min-height:36px;}
     footer a{display:inline-block;padding:4px 0;}
@@ -12099,8 +12107,8 @@ function initMonitoringCharts() {
       if (a[i] == null || p == null) return '';
       var chg = _pct(a[i], p), up = a[i] >= p, j = i - 1;
       while (a[j] == null) j--;
-      return '<div style="flex:1;background:white;border-radius:8px;padding:10px;border:1px solid #D4E4DA;">'
-        + '<div style="font-size:10px;color:rgba(22,93,50,0.5);margin-bottom:4px;">' + nama + ' · vs ' + raw[j] + '</div>'
+      return '<div style="flex:1;background:white;border-radius:8px;padding:10px;border:1px solid #D4E4DA;border-top:3px solid ' + (nama === 'Nasional' ? '#1F7F45' : '#D97706') + ';">'
+        + '<div style="font-size:11px;color:#4B5A51;margin-bottom:4px;">' + nama + ' · vs ' + raw[j] + '</div>'
         + '<div style="font-size:14px;font-weight:800;color:#0B2F19;">' + (up?'+':'') + chg + '%</div>'
         + '<div style="font-size:11px;color:' + (up?'#228D4C':'#B04030') + ';font-weight:600;">'
         + (up?'↑':'↓') + ' Rp' + Math.abs(a[i] - p).toLocaleString('id-ID') + '</div></div>';
